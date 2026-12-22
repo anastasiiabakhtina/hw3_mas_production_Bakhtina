@@ -1,0 +1,1833 @@
+[
+  {
+    "thread_id": "billing-290986a16d",
+    "mode": "offline-fixture",
+    "query": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+        "output": {
+          "action": "billing",
+          "reasoning": "Контрольний маршрут фікстури"
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:20:40.473600+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 2,
+        "node_name": "planner",
+        "input": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+        "output": [
+          "Отримати записи за 2026-10",
+          "Обчислити чистий прибуток"
+        ],
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:20:40.475029+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 3,
+        "node_name": "executor",
+        "input": "Отримати записи за 2026-10",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10"
+            },
+            "id": "808a1f3a6647469ab6015e2294eb8861",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:20:40.475575+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 4,
+        "node_name": "tool",
+        "input": {
+          "period": "2026-10"
+        },
+        "output": "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: +310000.00 UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10"
+            },
+            "id": "808a1f3a6647469ab6015e2294eb8861",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:20:40.476230+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 0
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 5,
+        "node_name": "replanner",
+        "input": {
+          "запит": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+          "залишок": [
+            "Обчислити чистий прибуток"
+          ],
+          "результати": [
+            "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: +310000.00 UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH"
+          ]
+        },
+        "output": {
+          "action": "continue",
+          "updated_steps": [],
+          "reasoning": "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: +310000.00 UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH"
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:20:40.476782+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 6,
+        "node_name": "executor",
+        "input": "Обчислити чистий прибуток",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "calculate_profit_metrics",
+            "args": {
+              "total_revenue": 355000.0,
+              "total_expenses": 200000.0,
+              "tax_rate_percent": 5
+            },
+            "id": "9763c0c6e19e4c95b52116788d1813d8",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:20:40.477492+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 7,
+        "node_name": "tool",
+        "input": {
+          "total_revenue": 355000.0,
+          "total_expenses": 200000.0,
+          "tax_rate_percent": 5
+        },
+        "output": "Фінансовий розрахунок (ПРИБУТКОВИЙ):\n- Валовий дохід: 355000.00 UAH\n- Операційні витрати: 200000.00 UAH (56.34% від доходу)\n- Операційний прибуток (до податків): 155000.00 UAH\n- Податок (5.0%): 7750.00 UAH\n- Чистий прибуток: 147250.00 UAH\n- Чиста маржинальність (Net Margin): 41.48%",
+        "tool_calls": [
+          {
+            "name": "calculate_profit_metrics",
+            "args": {
+              "total_revenue": 355000.0,
+              "total_expenses": 200000.0,
+              "tax_rate_percent": 5
+            },
+            "id": "9763c0c6e19e4c95b52116788d1813d8",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:20:40.477688+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 8,
+        "node_name": "replanner",
+        "input": {
+          "запит": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+          "залишок": [],
+          "результати": [
+            "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: +310000.00 UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH",
+            "Фінансовий розрахунок (ПРИБУТКОВИЙ):\n- Валовий дохід: 355000.00 UAH\n- Операційні витрати: 200000.00 UAH (56.34% від доходу)\n- Операційний прибуток (до податків): 155000.00 UAH\n- Податок (5.0%): 7750.00 UAH\n- Чистий прибуток: 147250.00 UAH\n- Чиста маржинальність (Net Margin): 41.48%"
+          ]
+        },
+        "output": {
+          "action": "finish",
+          "updated_steps": [],
+          "reasoning": "Фінансовий розрахунок (ПРИБУТКОВИЙ):\n- Валовий дохід: 355000.00 UAH\n- Операційні витрати: 200000.00 UAH (56.34% від доходу)\n- Операційний прибуток (до податків): 155000.00 UAH\n- Податок (5.0%): 7750.00 UAH\n- Чистий прибуток: 147250.00 UAH\n- Чиста маржинальність (Net Margin): 41.48%"
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:20:40.478241+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      }
+    ]
+  },
+  {
+    "thread_id": "billing-909d074317",
+    "mode": "openrouter",
+    "query": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+        "output": {
+          "action": "billing",
+          "reasoning": "Запит стосується розрахунку чистого прибутку на основі даних реєстру та ставки податку, що відповідає компетенції billing."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:46:41.011274+00:00",
+        "duration_ms": 3922,
+        "elapsed_ms": 3922
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 2,
+        "node_name": "planner",
+        "input": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+        "output": [
+          "Отримати фінансові записи за 2026-10 за допомогою get_financial_records",
+          "Обчислити чистий прибуток за ставкою 5% за допомогою calculate_profit_metrics"
+        ],
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:46:43.451836+00:00",
+        "duration_ms": 2435,
+        "elapsed_ms": 6356
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 3,
+        "node_name": "executor",
+        "input": "Отримати фінансові записи за 2026-10 за допомогою get_financial_records",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "record_type": "all",
+              "period": "2026-10"
+            },
+            "id": "call_10999026857496824144",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:46:45.199618+00:00",
+        "duration_ms": 1745,
+        "elapsed_ms": 8102
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 4,
+        "node_name": "tool",
+        "input": {
+          "record_type": "all",
+          "period": "2026-10"
+        },
+        "output": "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: [PHONE_INT_REDACTED] UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "record_type": "all",
+              "period": "2026-10"
+            },
+            "id": "call_10999026857496824144",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:46:45.213077+00:00",
+        "duration_ms": 13,
+        "elapsed_ms": 8115,
+        "transport": "mcp/stdio"
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 5,
+        "node_name": "replanner",
+        "input": {
+          "запит": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+          "залишок": [
+            "Обчислити чистий прибуток за ставкою 5% за допомогою calculate_profit_metrics"
+          ],
+          "результати": [
+            "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: [PHONE_INT_REDACTED] UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH"
+          ]
+        },
+        "output": {
+          "action": "continue",
+          "updated_steps": [
+            "Обчислити чистий прибуток за ставкою 5% за допомогою calculate_profit_metrics"
+          ],
+          "reasoning": "Дані про доходи (355 000.00 UAH) та витрати (200 000.00 UAH) за жовтень 2026 року успішно отримано. Даних достатньо для розрахунку. Продовжуємо виконання плану: викликаємо calculate_profit_metrics для обчислення чистого прибутку за ставкою 5%."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:47:03.479661+00:00",
+        "duration_ms": 18264,
+        "elapsed_ms": 26379
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 6,
+        "node_name": "executor",
+        "input": "Обчислити чистий прибуток за ставкою 5% за допомогою calculate_profit_metrics",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "calculate_profit_metrics",
+            "args": {
+              "total_revenue": 355000,
+              "total_expenses": 200000,
+              "tax_rate_percent": 5
+            },
+            "id": "call_8761696554627313807",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:47:06.202146+00:00",
+        "duration_ms": 2719,
+        "elapsed_ms": 29097
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 7,
+        "node_name": "tool",
+        "input": {
+          "total_revenue": 355000,
+          "total_expenses": 200000,
+          "tax_rate_percent": 5
+        },
+        "output": "Фінансовий розрахунок (ПРИБУТКОВИЙ):\n- Валовий дохід: 355000.00 UAH\n- Операційні витрати: 200000.00 UAH (56.34% від доходу)\n- Операційний прибуток (до податків): 155000.00 UAH\n- Податок (5.0%): 7750.00 UAH\n- Чистий прибуток: 147250.00 UAH\n- Чиста маржинальність (Net Margin): 41.48%",
+        "tool_calls": [
+          {
+            "name": "calculate_profit_metrics",
+            "args": {
+              "total_revenue": 355000,
+              "total_expenses": 200000,
+              "tax_rate_percent": 5
+            },
+            "id": "call_8761696554627313807",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:47:06.211251+00:00",
+        "duration_ms": 9,
+        "elapsed_ms": 29106,
+        "transport": "mcp/stdio"
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 8,
+        "node_name": "replanner",
+        "input": {
+          "запит": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+          "залишок": [],
+          "результати": [
+            "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: [PHONE_INT_REDACTED] UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH",
+            "Фінансовий розрахунок (ПРИБУТКОВИЙ):\n- Валовий дохід: 355000.00 UAH\n- Операційні витрати: 200000.00 UAH (56.34% від доходу)\n- Операційний прибуток (до податків): 155000.00 UAH\n- Податок (5.0%): 7750.00 UAH\n- Чистий прибуток: 147250.00 UAH\n- Чиста маржинальність (Net Margin): 41.48%"
+          ]
+        },
+        "output": {
+          "action": "finish",
+          "updated_steps": [],
+          "reasoning": "За жовтень 2026 року (2026-10) згідно з реєстром:\\n- Валовий дохід: 355 000.00 UAH\\n- Операційні витрати: 200 000.00 UAH\\n- Операційний прибуток до оподаткування: 155 000.00 UAH\\n- Податок (5%): 7 750.00 UAH\\n- Чистий прибуток: 147 250.00 UAH (чиста маржинальність — 41.48%)."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:47:11.222097+00:00",
+        "duration_ms": 5008,
+        "elapsed_ms": 34115
+      }
+    ]
+  },
+  {
+    "thread_id": "billing-c1700e71a3",
+    "mode": "openrouter",
+    "query": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+        "output": {
+          "action": "billing",
+          "reasoning": "Запит стосується розрахунку чистого прибутку за реєстром, що належить до компетенції billing."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:32:27.209608+00:00",
+        "duration_ms": 3377,
+        "elapsed_ms": 3377
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 2,
+        "node_name": "planner",
+        "input": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+        "output": [
+          "Отримати фінансові записи за жовтень 2026 року через інструмент get_financial_records.",
+          "Розрахувати чистий прибуток із застосуванням ставки 5% на операційний прибуток за допомогою інструмента calculate_profit_metrics."
+        ],
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:32:31.030261+00:00",
+        "duration_ms": 3816,
+        "elapsed_ms": 7192
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 3,
+        "node_name": "executor",
+        "input": "Отримати фінансові записи за жовтень 2026 року через інструмент get_financial_records.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "record_type": "all"
+            },
+            "id": "call_8542808155236217058",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:32:33.700739+00:00",
+        "duration_ms": 2668,
+        "elapsed_ms": 9860
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 4,
+        "node_name": "tool",
+        "input": {
+          "period": "2026-10",
+          "record_type": "all"
+        },
+        "output": "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: +310000.00 UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "record_type": "all"
+            },
+            "id": "call_8542808155236217058",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:32:33.713494+00:00",
+        "duration_ms": 13,
+        "elapsed_ms": 9873,
+        "transport": "mcp/stdio"
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 5,
+        "node_name": "replanner",
+        "input": {
+          "запит": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+          "залишок": [
+            "Розрахувати чистий прибуток із застосуванням ставки 5% на операційний прибуток за допомогою інструмента calculate_profit_metrics."
+          ],
+          "результати": [
+            "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: +310000.00 UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH"
+          ]
+        },
+        "output": {
+          "action": "continue",
+          "updated_steps": [
+            "Розрахувати чистий прибуток із застосуванням ставки 5% на операційний прибуток за допомогою інструмента calculate_profit_metrics."
+          ],
+          "reasoning": "Фінансові дані за жовтень 2026 року успішно отримано з реєстру (доходи: 355 000.00 UAH, витрати: 200 000.00 UAH). Переходимо до виконання наступного кроку плану — розрахунку чистого прибутку за ставкою 5%."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:32:40.796197+00:00",
+        "duration_ms": 7080,
+        "elapsed_ms": 16954
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 6,
+        "node_name": "executor",
+        "input": "Розрахувати чистий прибуток із застосуванням ставки 5% на операційний прибуток за допомогою інструмента calculate_profit_metrics.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "calculate_profit_metrics",
+            "args": {
+              "total_expenses": 200000,
+              "tax_rate_percent": 5,
+              "total_revenue": 355000
+            },
+            "id": "call_8083856308363849323",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:32:43.280381+00:00",
+        "duration_ms": 2481,
+        "elapsed_ms": 19435
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 7,
+        "node_name": "tool",
+        "input": {
+          "total_expenses": 200000,
+          "tax_rate_percent": 5,
+          "total_revenue": 355000
+        },
+        "output": "Фінансовий розрахунок (ПРИБУТКОВИЙ):\n- Валовий дохід: 355000.00 UAH\n- Операційні витрати: 200000.00 UAH (56.34% від доходу)\n- Операційний прибуток (до податків): 155000.00 UAH\n- Податок (5.0%): 7750.00 UAH\n- Чистий прибуток: 147250.00 UAH\n- Чиста маржинальність (Net Margin): 41.48%",
+        "tool_calls": [
+          {
+            "name": "calculate_profit_metrics",
+            "args": {
+              "total_expenses": 200000,
+              "tax_rate_percent": 5,
+              "total_revenue": 355000
+            },
+            "id": "call_8083856308363849323",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:32:43.289360+00:00",
+        "duration_ms": 9,
+        "elapsed_ms": 19444,
+        "transport": "mcp/stdio"
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 8,
+        "node_name": "replanner",
+        "input": {
+          "запит": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+          "залишок": [],
+          "результати": [
+            "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: +310000.00 UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH",
+            "Фінансовий розрахунок (ПРИБУТКОВИЙ):\n- Валовий дохід: 355000.00 UAH\n- Операційні витрати: 200000.00 UAH (56.34% від доходу)\n- Операційний прибуток (до податків): 155000.00 UAH\n- Податок (5.0%): 7750.00 UAH\n- Чистий прибуток: 147250.00 UAH\n- Чиста маржинальність (Net Margin): 41.48%"
+          ]
+        },
+        "output": {
+          "action": "finish",
+          "updated_steps": [],
+          "reasoning": "За жовтень 2026 року:\n- Загальні доходи: 355 000,00 грн\n- Операційні витрати: 200 000,00 грн\n- Операційний прибуток (до оподаткування): 155 000,00 грн\n- Податок (5%): 7 750,00 грн\n- Чистий прибуток: 147 250,00 грн (чиста маржинальність 41,48%)."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:32:47.167245+00:00",
+        "duration_ms": 3876,
+        "elapsed_ms": 23319
+      }
+    ]
+  },
+  {
+    "thread_id": "billing-e50d176a54",
+    "mode": "openrouter",
+    "query": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+        "output": {
+          "action": "billing",
+          "reasoning": "Запит стосується розрахунку чистого прибутку за реєстром, що належить до компетенції billing."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:23:52.721661+00:00",
+        "duration_ms": 3367,
+        "elapsed_ms": 3367
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 2,
+        "node_name": "planner",
+        "input": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+        "output": [
+          "Отримати фінансові записи за 2026-10 за допомогою get_financial_records",
+          "Розрахувати чистий прибуток зі ставкою 5% за допомогою calculate_profit_metrics"
+        ],
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:23:57.211677+00:00",
+        "duration_ms": 4485,
+        "elapsed_ms": 7852
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 3,
+        "node_name": "executor",
+        "input": "Отримати фінансові записи за 2026-10 за допомогою get_financial_records",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "record_type": "all"
+            },
+            "id": "call_7121546522238459689",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:24:01.174296+00:00",
+        "duration_ms": 3961,
+        "elapsed_ms": 11812
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 4,
+        "node_name": "tool",
+        "input": {
+          "period": "2026-10",
+          "record_type": "all"
+        },
+        "output": "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: +310000.00 UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "record_type": "all"
+            },
+            "id": "call_7121546522238459689",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:24:01.177334+00:00",
+        "duration_ms": 3,
+        "elapsed_ms": 11815
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 5,
+        "node_name": "replanner",
+        "input": {
+          "запит": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+          "залишок": [
+            "Розрахувати чистий прибуток зі ставкою 5% за допомогою calculate_profit_metrics"
+          ],
+          "результати": [
+            "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: +310000.00 UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH"
+          ]
+        },
+        "output": {
+          "action": "continue",
+          "updated_steps": [
+            "Розрахувати чистий прибуток зі ставкою 5% за допомогою calculate_profit_metrics"
+          ],
+          "reasoning": "Дані реєстру за 2026-10 успішно отримано: доходи становлять 355 000.00 UAH, витрати — 200 000.00 UAH. Необхідно продовжити виконання плану та розрахувати чистий прибуток за допомогою інструмента calculate_profit_metrics зі ставкою 5%."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:24:18.779416+00:00",
+        "duration_ms": 17601,
+        "elapsed_ms": 29416
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 6,
+        "node_name": "executor",
+        "input": "Розрахувати чистий прибуток зі ставкою 5% за допомогою calculate_profit_metrics",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "calculate_profit_metrics",
+            "args": {
+              "total_revenue": 355000,
+              "total_expenses": 200000,
+              "tax_rate_percent": 5
+            },
+            "id": "call_15068279653537119196",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:24:21.352407+00:00",
+        "duration_ms": 2571,
+        "elapsed_ms": 31987
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 7,
+        "node_name": "tool",
+        "input": {
+          "total_revenue": 355000,
+          "total_expenses": 200000,
+          "tax_rate_percent": 5
+        },
+        "output": "Фінансовий розрахунок (ПРИБУТКОВИЙ):\n- Валовий дохід: 355000.00 UAH\n- Операційні витрати: 200000.00 UAH (56.34% від доходу)\n- Операційний прибуток (до податків): 155000.00 UAH\n- Податок (5.0%): 7750.00 UAH\n- Чистий прибуток: 147250.00 UAH\n- Чиста маржинальність (Net Margin): 41.48%",
+        "tool_calls": [
+          {
+            "name": "calculate_profit_metrics",
+            "args": {
+              "total_revenue": 355000,
+              "total_expenses": 200000,
+              "tax_rate_percent": 5
+            },
+            "id": "call_15068279653537119196",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:24:21.353707+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 31989
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 8,
+        "node_name": "replanner",
+        "input": {
+          "запит": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+          "залишок": [],
+          "результати": [
+            "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: +310000.00 UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH",
+            "Фінансовий розрахунок (ПРИБУТКОВИЙ):\n- Валовий дохід: 355000.00 UAH\n- Операційні витрати: 200000.00 UAH (56.34% від доходу)\n- Операційний прибуток (до податків): 155000.00 UAH\n- Податок (5.0%): 7750.00 UAH\n- Чистий прибуток: 147250.00 UAH\n- Чиста маржинальність (Net Margin): 41.48%"
+          ]
+        },
+        "output": {
+          "action": "finish",
+          "updated_steps": [],
+          "reasoning": "Розрахунок чистого прибутку за жовтень 2026 року (2026-10) успішно виконано:\n- Доходи: 355 000,00 UAH\n- Операційні витрати: 200 000,00 UAH\n- Операційний прибуток (до оподаткування): 155 000,00 UAH\n- Податок (5% на операційний прибуток): 7 750,00 UAH\n- Чистий прибуток: 147 250,00 UAH (чиста маржинальність 41,48%)."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:24:27.184667+00:00",
+        "duration_ms": 5826,
+        "elapsed_ms": 37815
+      }
+    ]
+  },
+  {
+    "thread_id": "billing-f2e6379dd6",
+    "mode": "openrouter",
+    "query": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+        "output": {
+          "action": "billing",
+          "reasoning": "Запит стосується розрахунку чистого прибутку за фінансовим реєстром, що підпадає під задачі billing."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:44:34.667239+00:00",
+        "duration_ms": 3172,
+        "elapsed_ms": 3172
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 2,
+        "node_name": "planner",
+        "input": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+        "output": [
+          "Отримати фінансові записи за 2026-10 за допомогою get_financial_records",
+          "Розрахувати показники прибутку зі ставкою податку 5% за допомогою calculate_profit_metrics"
+        ],
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:44:38.704908+00:00",
+        "duration_ms": 4033,
+        "elapsed_ms": 7205
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 3,
+        "node_name": "executor",
+        "input": "Отримати фінансові записи за 2026-10 за допомогою get_financial_records",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "record_type": "all"
+            },
+            "id": "call_4108008702262203249",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:44:41.640474+00:00",
+        "duration_ms": 2933,
+        "elapsed_ms": 10138
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 4,
+        "node_name": "tool",
+        "input": {
+          "period": "2026-10",
+          "record_type": "all"
+        },
+        "output": "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: [PHONE_INT_REDACTED] UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "record_type": "all"
+            },
+            "id": "call_4108008702262203249",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:44:41.654166+00:00",
+        "duration_ms": 14,
+        "elapsed_ms": 10151,
+        "transport": "mcp/stdio"
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 5,
+        "node_name": "replanner",
+        "input": {
+          "запит": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+          "залишок": [
+            "Розрахувати показники прибутку зі ставкою податку 5% за допомогою calculate_profit_metrics"
+          ],
+          "результати": [
+            "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: [PHONE_INT_REDACTED] UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH"
+          ]
+        },
+        "output": {
+          "action": "continue",
+          "updated_steps": [
+            "Розрахувати показники прибутку зі ставкою податку 5% за допомогою calculate_profit_metrics"
+          ],
+          "reasoning": "Дані про доходи (355 000.00 UAH) та витрати (200 000.00 UAH) за жовтень 2026 року успішно отримано. Переходимо до виконання наступного кроку плану — розрахунку фінансових показників та чистого прибутку за ставкою податку 5%."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:44:45.405285+00:00",
+        "duration_ms": 3749,
+        "elapsed_ms": 13901
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 6,
+        "node_name": "executor",
+        "input": "Розрахувати показники прибутку зі ставкою податку 5% за допомогою calculate_profit_metrics",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "calculate_profit_metrics",
+            "args": {
+              "tax_rate_percent": 5,
+              "total_revenue": 355000,
+              "total_expenses": 200000
+            },
+            "id": "call_16120509938510105128",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:44:48.516481+00:00",
+        "duration_ms": 3108,
+        "elapsed_ms": 17009
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 7,
+        "node_name": "tool",
+        "input": {
+          "tax_rate_percent": 5,
+          "total_revenue": 355000,
+          "total_expenses": 200000
+        },
+        "output": "Фінансовий розрахунок (ПРИБУТКОВИЙ):\n- Валовий дохід: 355000.00 UAH\n- Операційні витрати: 200000.00 UAH (56.34% від доходу)\n- Операційний прибуток (до податків): 155000.00 UAH\n- Податок (5.0%): 7750.00 UAH\n- Чистий прибуток: 147250.00 UAH\n- Чиста маржинальність (Net Margin): 41.48%",
+        "tool_calls": [
+          {
+            "name": "calculate_profit_metrics",
+            "args": {
+              "tax_rate_percent": 5,
+              "total_revenue": 355000,
+              "total_expenses": 200000
+            },
+            "id": "call_16120509938510105128",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:44:48.526176+00:00",
+        "duration_ms": 10,
+        "elapsed_ms": 17019,
+        "transport": "mcp/stdio"
+      },
+      {
+        "agent_name": "billing",
+        "step_number": 8,
+        "node_name": "replanner",
+        "input": {
+          "запит": "Обчисли чистий прибуток за 2026-10 за реєстром при ставці 5% на операційний прибуток.",
+          "залишок": [],
+          "результати": [
+            "Фінансові записи за 2026-10 (знайдено 5):\n- [TX-004] INCOME | sales: [PHONE_INT_REDACTED] UAH (Контракт з клієнтом Beta)\n- [TX-005] INCOME | consulting: +45000.00 UAH (Аудит AI-процесів)\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 355000.00 UAH | Разом витрати: 200000.00 UAH",
+            "Фінансовий розрахунок (ПРИБУТКОВИЙ):\n- Валовий дохід: 355000.00 UAH\n- Операційні витрати: 200000.00 UAH (56.34% від доходу)\n- Операційний прибуток (до податків): 155000.00 UAH\n- Податок (5.0%): 7750.00 UAH\n- Чистий прибуток: 147250.00 UAH\n- Чиста маржинальність (Net Margin): 41.48%"
+          ]
+        },
+        "output": {
+          "action": "finish",
+          "updated_steps": [],
+          "reasoning": "Чистий прибуток за жовтень 2026 року (2026-10) становить 147 250,00 UAH.\n\nДеталі розрахунку:\n- Загальні доходи: 355 000,00 UAH\n- Загальні витрати: 200 000,00 UAH\n- Операційний прибуток (до оподаткування): 155 000,00 UAH\n- Податок (5%): 7 750,00 UAH\n- Чистий прибуток: 147 250,00 UAH (чиста маржинальність 41,48%)"
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:44:52.651992+00:00",
+        "duration_ms": 4123,
+        "elapsed_ms": 21141
+      }
+    ]
+  },
+  {
+    "thread_id": "query-a101a4a57f",
+    "mode": "openrouter",
+    "query": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+        "output": {
+          "needs_policy": false,
+          "action": "tech",
+          "reasoning": "Запит стосується діагностики помилки імпорту та некоректного відображення рядка у звіті, а також перевірки наявності запису в реєстрі."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-22T16:47:27.593114+00:00",
+        "duration_ms": 4709,
+        "elapsed_ms": 4709
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 2,
+        "node_name": "react",
+        "input": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "category": "software",
+              "record_type": "expense",
+              "period": "2026-10"
+            },
+            "id": "call_9123553496697289379",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-22T16:47:30.662630+00:00",
+        "duration_ms": 3067,
+        "elapsed_ms": 7776
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 3,
+        "node_name": "tool",
+        "input": {
+          "category": "software",
+          "record_type": "expense",
+          "period": "2026-10"
+        },
+        "output": "Фінансові записи за 2026-10 (знайдено 1):\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 23000.00 UAH",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "category": "software",
+              "record_type": "expense",
+              "period": "2026-10"
+            },
+            "id": "call_9123553496697289379",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-22T16:47:30.673675+00:00",
+        "duration_ms": 11,
+        "elapsed_ms": 7787,
+        "status": "success",
+        "transport": "mcp/stdio"
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 4,
+        "node_name": "react",
+        "input": "Фінансові записи за 2026-10 (знайдено 1):\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 23000.00 UAH",
+        "output": "У поточному реєстрі операцію знайдено:\n* **ID:** TX-008\n* **Період:** 2026-10\n* **Сума:** 23 000.00 UAH (категорія `software`)\n\nЗверніть увагу: наявність запису в реєстрі не підтверджує успішність самого імпорту. Мої інструменти бачать лише поточний реєстр, але не бачать звіт, його параметри чи журнал імпорту, тому виключно за реєстром встановити причину розбіжності неможливо.\n\n**Що варто перевірити у відображенні:**\n1. **Фільтри звіту** — переконайтеся, що категорію `software` не виключено зі списку відображуваних категорій або чи не встановлено обмеження за типами операцій/діапазоном дат.\n2. **Параметри групування чи пагінацію** — перевірте, чи не згорнуто рядок у загальну групу (наприклад, «Інші витрати») та чи не перенесено його на наступну сторінку звіту.\n\nБудь ласка, надішліть скриншот або фрагмент налаштувань фільтрів вашого звіту (або табличну частину зі списком категорій), щоб ми могли розібратися детальніше.",
+        "tool_calls": [],
+        "timestamp": "2026-12-22T16:47:34.298105+00:00",
+        "duration_ms": 3622,
+        "elapsed_ms": 11409
+      }
+    ]
+  },
+  {
+    "thread_id": "researcher-051e9bf744",
+    "mode": "openrouter",
+    "query": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?",
+        "output": {
+          "action": "researcher",
+          "reasoning": "Запит стосується довідки про внутрішні правила, процедури та терміни закриття фінансового місяця згідно з політикою компанії."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:33:04.232596+00:00",
+        "duration_ms": 3571,
+        "elapsed_ms": 3570
+      },
+      {
+        "agent_name": "researcher",
+        "step_number": 2,
+        "node_name": "react",
+        "input": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "закриття фінансового місяця контролер перевірити"
+            },
+            "id": "call_15303918764340376508",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:33:07.060396+00:00",
+        "duration_ms": 2825,
+        "elapsed_ms": 6396
+      },
+      {
+        "agent_name": "researcher",
+        "step_number": 3,
+        "node_name": "tool",
+        "input": {
+          "query": "закриття фінансового місяця контролер перевірити"
+        },
+        "output": "[Документ 1 | ID: policy_10_month_end_close | Релевантність: 0.76]\nПроцедура закриття фінансового місяця (Month-End Close). Закриття звітного періоду проводиться протягом перших 5 робочих днів наступного місяця. Фінансовий контролер звіряє всі надходження та списання, розраховує чистий прибуток і маржу, перевіряє виконання бюджетних лімітів і формує підсумковий управлінський звіт для керівництва.\n---\n[Документ 2 | ID: policy_02_budget_overrun | Релевантність: 0.56]\nРегламент дій при перевитраті місячного бюджету (Budget Overrun Policy). Допустиме технічне відхилення від затвердженого місячного бюджету витрат становить не більше 5%. Якщо фактична перевитрата перевищує 5% або 15 000 UAH, фінансовий контролер зобов'язаний підготувати службову записку з аналізом причин відхилення. У такому разі тимчасово заморожуються нові необов'язкові витрати на маркетинг і переглядаються ліміти на наступний звітний місяць.\n---\n[Документ 3 | ID: policy_08_transaction_standards | Релевантність: 0.49]\nСтандарти оформлення транзакцій та первинних документів. Кожна фінансова операція у реєстрі повинна мати унікальний ідентифікатор формату 'TX-XXX', звітний період у форматі 'YYYY-MM' та змістовний опис призначення платежу. Транзакції без підтвердженого рахунку-фактури (інвойсу) або акту виконаних робіт відхиляються під час внутрішнього аудиту та не враховуються у податкових витратах.",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "закриття фінансового місяця контролер перевірити"
+            },
+            "id": "call_15303918764340376508",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:33:07.662624+00:00",
+        "duration_ms": 602,
+        "elapsed_ms": 6998,
+        "transport": "mcp/stdio"
+      },
+      {
+        "agent_name": "researcher",
+        "step_number": 4,
+        "node_name": "react",
+        "input": "[Документ 1 | ID: policy_10_month_end_close | Релевантність: 0.76]\nПроцедура закриття фінансового місяця (Month-End Close). Закриття звітного періоду проводиться протягом перших 5 робочих днів наступного місяця. Фінансовий контролер звіряє всі надходження та списання, розраховує чистий прибуток і маржу, перевіряє виконання бюджетних лімітів і формує підсумковий управлінський звіт для керівництва.\n---\n[Документ 2 | ID: policy_02_budget_overrun | Релевантність: 0.56]\nРегламент дій при перевитраті місячного бюджету (Budget Overrun Policy). Допустиме технічне відхилення від затвердженого місячного бюджету витрат становить не більше 5%. Якщо фактична перевитрата перевищує 5% або 15 000 UAH, фінансовий контролер зобов'язаний підготувати службову записку з аналізом причин відхилення. У такому разі тимчасово заморожуються нові необов'язкові витрати на маркетинг і переглядаються ліміти на наступний звітний місяць.\n---\n[Документ 3 | ID: policy_08_transaction_standards | Релевантність: 0.49]\nСтандарти оформлення транзакцій та первинних документів. Кожна фінансова операція у реєстрі повинна мати унікальний ідентифікатор формату 'TX-XXX', звітний період у форматі 'YYYY-MM' та змістовний опис призначення платежу. Транзакції без підтвердженого рахунку-фактури (інвойсу) або акту виконаних робіт відхиляються під час внутрішнього аудиту та не враховуються у податкових витратах.",
+        "output": "Відповідно до внутрішньої політики компанії (**ID: policy_10_month_end_close**):\n\n1. **Терміни закриття:**\n   * Фінансовий місяць закривають протягом **перших 5 робочих днів** наступного місяця.\n\n2. **Обов'язки фінансового контролера під час перевірки:**\n   * Звірити всі надходження та списання;\n   * Розрахувати чистий прибуток і маржу;\n   * Перевірити виконання бюджетних лімітів;\n   * Сформувати підсумковий управлінський звіт для керівництва.",
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:33:10.235785+00:00",
+        "duration_ms": 2571,
+        "elapsed_ms": 9569
+      }
+    ]
+  },
+  {
+    "thread_id": "researcher-16f91ce2ea",
+    "mode": "openrouter",
+    "query": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?",
+        "output": {
+          "action": "researcher",
+          "reasoning": "Запит стосується довідки про внутрішні правила, регламент та процедури закриття фінансового місяця і обов'язків контролера."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:24:46.787576+00:00",
+        "duration_ms": 3939,
+        "elapsed_ms": 3939
+      },
+      {
+        "agent_name": "researcher",
+        "step_number": 2,
+        "node_name": "react",
+        "input": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "правила закриття місяця контролер перевірка"
+            },
+            "id": "call_7769452784817426314",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:24:50.216864+00:00",
+        "duration_ms": 3426,
+        "elapsed_ms": 7365
+      },
+      {
+        "agent_name": "researcher",
+        "step_number": 3,
+        "node_name": "tool",
+        "input": {
+          "query": "правила закриття місяця контролер перевірка"
+        },
+        "output": "[Документ 1 | ID: policy_10_month_end_close | Релевантність: 0.69]\nПроцедура закриття фінансового місяця (Month-End Close). Закриття звітного періоду проводиться протягом перших 5 робочих днів наступного місяця. Фінансовий контролер звіряє всі надходження та списання, розраховує чистий прибуток і маржу, перевіряє виконання бюджетних лімітів і формує підсумковий управлінський звіт для керівництва.\n---\n[Документ 2 | ID: policy_02_budget_overrun | Релевантність: 0.52]\nРегламент дій при перевитраті місячного бюджету (Budget Overrun Policy). Допустиме технічне відхилення від затвердженого місячного бюджету витрат становить не більше 5%. Якщо фактична перевитрата перевищує 5% або 15 000 UAH, фінансовий контролер зобов'язаний підготувати службову записку з аналізом причин відхилення. У такому разі тимчасово заморожуються нові необов'язкові витрати на маркетинг і переглядаються ліміти на наступний звітний місяць.\n---\n[Документ 3 | ID: policy_08_transaction_standards | Релевантність: 0.44]\nСтандарти оформлення транзакцій та первинних документів. Кожна фінансова операція у реєстрі повинна мати унікальний ідентифікатор формату 'TX-XXX', звітний період у форматі 'YYYY-MM' та змістовний опис призначення платежу. Транзакції без підтвердженого рахунку-фактури (інвойсу) або акту виконаних робіт відхиляються під час внутрішнього аудиту та не враховуються у податкових витратах.",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "правила закриття місяця контролер перевірка"
+            },
+            "id": "call_7769452784817426314",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:24:51.476534+00:00",
+        "duration_ms": 1260,
+        "elapsed_ms": 8624
+      },
+      {
+        "agent_name": "researcher",
+        "step_number": 4,
+        "node_name": "react",
+        "input": "[Документ 1 | ID: policy_10_month_end_close | Релевантність: 0.69]\nПроцедура закриття фінансового місяця (Month-End Close). Закриття звітного періоду проводиться протягом перших 5 робочих днів наступного місяця. Фінансовий контролер звіряє всі надходження та списання, розраховує чистий прибуток і маржу, перевіряє виконання бюджетних лімітів і формує підсумковий управлінський звіт для керівництва.\n---\n[Документ 2 | ID: policy_02_budget_overrun | Релевантність: 0.52]\nРегламент дій при перевитраті місячного бюджету (Budget Overrun Policy). Допустиме технічне відхилення від затвердженого місячного бюджету витрат становить не більше 5%. Якщо фактична перевитрата перевищує 5% або 15 000 UAH, фінансовий контролер зобов'язаний підготувати службову записку з аналізом причин відхилення. У такому разі тимчасово заморожуються нові необов'язкові витрати на маркетинг і переглядаються ліміти на наступний звітний місяць.\n---\n[Документ 3 | ID: policy_08_transaction_standards | Релевантність: 0.44]\nСтандарти оформлення транзакцій та первинних документів. Кожна фінансова операція у реєстрі повинна мати унікальний ідентифікатор формату 'TX-XXX', звітний період у форматі 'YYYY-MM' та змістовний опис призначення платежу. Транзакції без підтвердженого рахунку-фактури (інвойсу) або акту виконаних робіт відхиляються під час внутрішнього аудиту та не враховуються у податкових витратах.",
+        "output": "Відповідно до регламенту процедури закриття фінансового місяця [ID: **policy_10_month_end_close**]:\n\n* **Терміни закриття:** \n  Закриття звітного періоду проводиться **протягом перших 5 робочих днів** наступного місяця.\n\n* **Що має перевірити та зробити фінансовий контролер:**\n  1. Звірити всі надходження та списання.\n  2. Розрахувати чистий прибуток і маржу.\n  3. Перевірити виконання бюджетних лімітів (за правилами [ID: **policy_02_budget_overrun**], допустиме відхилення від затвердженого бюджету становить не більше 5%, а при перевитраті понад 5% або 15 000 UAH контролер готує службову записку).\n  4. Сформувати підсумковий управлінський звіт для керівництва.",
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:24:54.067574+00:00",
+        "duration_ms": 2589,
+        "elapsed_ms": 11213
+      }
+    ]
+  },
+  {
+    "thread_id": "researcher-18d85edb9d",
+    "mode": "openrouter",
+    "query": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?",
+        "output": {
+          "action": "researcher",
+          "reasoning": "Запит стосується довідки про внутрішні правила, регламент та процедури закриття фінансового місяця й обов'язки контролера."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:45:08.034021+00:00",
+        "duration_ms": 4166,
+        "elapsed_ms": 4165
+      },
+      {
+        "agent_name": "researcher",
+        "step_number": 2,
+        "node_name": "react",
+        "input": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "закриття фінансового місяця обов'язки контролера перевірка"
+            },
+            "id": "call_4377841486482325166",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:45:09.979196+00:00",
+        "duration_ms": 1941,
+        "elapsed_ms": 6107
+      },
+      {
+        "agent_name": "researcher",
+        "step_number": 3,
+        "node_name": "tool",
+        "input": {
+          "query": "закриття фінансового місяця обов'язки контролера перевірка"
+        },
+        "output": "[Документ 1 | ID: policy_10_month_end_close | Релевантність: 0.74]\nПроцедура закриття фінансового місяця (Month-End Close). Закриття звітного періоду проводиться протягом перших 5 робочих днів наступного місяця. Фінансовий контролер звіряє всі надходження та списання, розраховує чистий прибуток і маржу, перевіряє виконання бюджетних лімітів і формує підсумковий управлінський звіт для керівництва.\n---\n[Документ 2 | ID: policy_02_budget_overrun | Релевантність: 0.55]\nРегламент дій при перевитраті місячного бюджету (Budget Overrun Policy). Допустиме технічне відхилення від затвердженого місячного бюджету витрат становить не більше 5%. Якщо фактична перевитрата перевищує 5% або 15 000 UAH, фінансовий контролер зобов'язаний підготувати службову записку з аналізом причин відхилення. У такому разі тимчасово заморожуються нові необов'язкові витрати на маркетинг і переглядаються ліміти на наступний звітний місяць.\n---\n[Документ 3 | ID: policy_08_transaction_standards | Релевантність: 0.49]\nСтандарти оформлення транзакцій та первинних документів. Кожна фінансова операція у реєстрі повинна мати унікальний ідентифікатор формату 'TX-XXX', звітний період у форматі 'YYYY-MM' та змістовний опис призначення платежу. Транзакції без підтвердженого рахунку-фактури (інвойсу) або акту виконаних робіт відхиляються під час внутрішнього аудиту та не враховуються у податкових витратах.",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "закриття фінансового місяця обов'язки контролера перевірка"
+            },
+            "id": "call_4377841486482325166",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:45:10.571401+00:00",
+        "duration_ms": 592,
+        "elapsed_ms": 6699,
+        "transport": "mcp/stdio"
+      },
+      {
+        "agent_name": "researcher",
+        "step_number": 4,
+        "node_name": "react",
+        "input": "[Документ 1 | ID: policy_10_month_end_close | Релевантність: 0.74]\nПроцедура закриття фінансового місяця (Month-End Close). Закриття звітного періоду проводиться протягом перших 5 робочих днів наступного місяця. Фінансовий контролер звіряє всі надходження та списання, розраховує чистий прибуток і маржу, перевіряє виконання бюджетних лімітів і формує підсумковий управлінський звіт для керівництва.\n---\n[Документ 2 | ID: policy_02_budget_overrun | Релевантність: 0.55]\nРегламент дій при перевитраті місячного бюджету (Budget Overrun Policy). Допустиме технічне відхилення від затвердженого місячного бюджету витрат становить не більше 5%. Якщо фактична перевитрата перевищує 5% або 15 000 UAH, фінансовий контролер зобов'язаний підготувати службову записку з аналізом причин відхилення. У такому разі тимчасово заморожуються нові необов'язкові витрати на маркетинг і переглядаються ліміти на наступний звітний місяць.\n---\n[Документ 3 | ID: policy_08_transaction_standards | Релевантність: 0.49]\nСтандарти оформлення транзакцій та первинних документів. Кожна фінансова операція у реєстрі повинна мати унікальний ідентифікатор формату 'TX-XXX', звітний період у форматі 'YYYY-MM' та змістовний опис призначення платежу. Транзакції без підтвердженого рахунку-фактури (інвойсу) або акту виконаних робіт відхиляються під час внутрішнього аудиту та не враховуються у податкових витратах.",
+        "output": "Відповідно до внутрішньої політики компанії (**ID документа: `policy_10_month_end_close`**):\n\n1. **Терміни закриття місяця:**\n   * Закриття звітного фінансового періоду (Month-End Close) проводиться **протягом перших 5 робочих днів наступного місяця**.\n\n2. **Обов'язки фінансового контролера під час закриття:**\n   * Звірити всі надходження та списання;\n   * Розрахувати чистий прибуток і маржу;\n   * Перевірити виконання бюджетних лімітів;\n   * Сформувати підсумковий управлінський звіт для керівництва.",
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:45:14.244903+00:00",
+        "duration_ms": 3671,
+        "elapsed_ms": 10370
+      }
+    ]
+  },
+  {
+    "thread_id": "researcher-5244015002",
+    "mode": "openrouter",
+    "query": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?",
+        "output": {
+          "action": "researcher",
+          "reasoning": "Запит стосується внутрішньої політики та регламентованих процедур закриття фінансового місяця й обов'язків контролера."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:47:25.344303+00:00",
+        "duration_ms": 2357,
+        "elapsed_ms": 2356
+      },
+      {
+        "agent_name": "researcher",
+        "step_number": 2,
+        "node_name": "react",
+        "input": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "закриття фінансового місяця обов'язки контролера перевірка"
+            },
+            "id": "call_1748005303852160181",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:47:27.319045+00:00",
+        "duration_ms": 1971,
+        "elapsed_ms": 4328
+      },
+      {
+        "agent_name": "researcher",
+        "step_number": 3,
+        "node_name": "tool",
+        "input": {
+          "query": "закриття фінансового місяця обов'язки контролера перевірка"
+        },
+        "output": "[Документ 1 | ID: policy_10_month_end_close | Релевантність: 0.74]\nПроцедура закриття фінансового місяця (Month-End Close). Закриття звітного періоду проводиться протягом перших 5 робочих днів наступного місяця. Фінансовий контролер звіряє всі надходження та списання, розраховує чистий прибуток і маржу, перевіряє виконання бюджетних лімітів і формує підсумковий управлінський звіт для керівництва.\n---\n[Документ 2 | ID: policy_02_budget_overrun | Релевантність: 0.55]\nРегламент дій при перевитраті місячного бюджету (Budget Overrun Policy). Допустиме технічне відхилення від затвердженого місячного бюджету витрат становить не більше 5%. Якщо фактична перевитрата перевищує 5% або 15 000 UAH, фінансовий контролер зобов'язаний підготувати службову записку з аналізом причин відхилення. У такому разі тимчасово заморожуються нові необов'язкові витрати на маркетинг і переглядаються ліміти на наступний звітний місяць.\n---\n[Документ 3 | ID: policy_08_transaction_standards | Релевантність: 0.49]\nСтандарти оформлення транзакцій та первинних документів. Кожна фінансова операція у реєстрі повинна мати унікальний ідентифікатор формату 'TX-XXX', звітний період у форматі 'YYYY-MM' та змістовний опис призначення платежу. Транзакції без підтвердженого рахунку-фактури (інвойсу) або акту виконаних робіт відхиляються під час внутрішнього аудиту та не враховуються у податкових витратах.",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "закриття фінансового місяця обов'язки контролера перевірка"
+            },
+            "id": "call_1748005303852160181",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:47:27.888391+00:00",
+        "duration_ms": 569,
+        "elapsed_ms": 4897,
+        "transport": "mcp/stdio"
+      },
+      {
+        "agent_name": "researcher",
+        "step_number": 4,
+        "node_name": "react",
+        "input": "[Документ 1 | ID: policy_10_month_end_close | Релевантність: 0.74]\nПроцедура закриття фінансового місяця (Month-End Close). Закриття звітного періоду проводиться протягом перших 5 робочих днів наступного місяця. Фінансовий контролер звіряє всі надходження та списання, розраховує чистий прибуток і маржу, перевіряє виконання бюджетних лімітів і формує підсумковий управлінський звіт для керівництва.\n---\n[Документ 2 | ID: policy_02_budget_overrun | Релевантність: 0.55]\nРегламент дій при перевитраті місячного бюджету (Budget Overrun Policy). Допустиме технічне відхилення від затвердженого місячного бюджету витрат становить не більше 5%. Якщо фактична перевитрата перевищує 5% або 15 000 UAH, фінансовий контролер зобов'язаний підготувати службову записку з аналізом причин відхилення. У такому разі тимчасово заморожуються нові необов'язкові витрати на маркетинг і переглядаються ліміти на наступний звітний місяць.\n---\n[Документ 3 | ID: policy_08_transaction_standards | Релевантність: 0.49]\nСтандарти оформлення транзакцій та первинних документів. Кожна фінансова операція у реєстрі повинна мати унікальний ідентифікатор формату 'TX-XXX', звітний період у форматі 'YYYY-MM' та змістовний опис призначення платежу. Транзакції без підтвердженого рахунку-фактури (інвойсу) або акту виконаних робіт відхиляються під час внутрішнього аудиту та не враховуються у податкових витратах.",
+        "output": "Відповідно до регламенту процедури закриття фінансового місяця (**ID: policy_10_month_end_close**):\n\n1. **Терміни закриття місяця:**\n   * Закриття звітного періоду (Month-End Close) проводиться **протягом перших 5 робочих днів** наступного місяця.\n\n2. **Обов'язки фінансового контролера (що необхідно перевірити та зробити):**\n   * Звірити всі фактичні надходження та списання;\n   * Розрахувати чистий прибуток і маржинальність;\n   * Перевірити виконання затверджених бюджетних лімітів;\n   * Сформувати підсумковий управлінський звіт для керівництва.\n\n*(Також, згідно з **ID: policy_02_budget_overrun**, у разі виявлення перевитрати бюджету понад 5% або 15 000 UAH контролер зобов'язаний підготувати службову записку з аналізом причин відхилення).*",
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:47:30.478726+00:00",
+        "duration_ms": 2587,
+        "elapsed_ms": 7485
+      }
+    ]
+  },
+  {
+    "thread_id": "researcher-e2c1dd4a70",
+    "mode": "offline-fixture",
+    "query": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?",
+        "output": {
+          "action": "researcher",
+          "reasoning": "Контрольний маршрут фікстури"
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:20:40.483994+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      },
+      {
+        "agent_name": "researcher",
+        "step_number": 2,
+        "node_name": "react",
+        "input": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?"
+            },
+            "id": "1a3210a694c84ae59d30cad25fe15ec9",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:20:40.484447+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      },
+      {
+        "agent_name": "researcher",
+        "step_number": 3,
+        "node_name": "tool",
+        "input": {
+          "query": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?"
+        },
+        "output": "[Документ 1 | ID: policy_10_month_end_close | Релевантність: 0.44]\nПроцедура закриття фінансового місяця (Month-End Close). Закриття звітного періоду проводиться протягом перших 5 робочих днів наступного місяця. Фінансовий контролер звіряє всі надходження та списання, розраховує чистий прибуток і маржу, перевіряє виконання бюджетних лімітів і формує підсумковий управлінський звіт для керівництва.\n---\n[Документ 2 | ID: policy_07_margin_kpi | Релевантність: 0.32]\nЦільові показники рентабельності та маржинальності бізнесу (KPI Margin Policy). Мінімально прийнятна чиста маржинальність (Net Margin) для проєктів компанії становить 25% після сплати всіх операційних витрат і податків. Якщо за підсумками місяця чиста маржинальність перевищує 35%, фінансовий комітет рекомендує спрямувати 20% чистого прибутку на поповнення резервного фонду компанії.\n---\n[Документ 3 | ID: policy_06_payroll_priority | Релевантність: 0.25]\nПорядок виплати заробітної плати та пріоритетність платежів (категорія salaries). Винагорода команді розробки та адміністративному персоналу обліковується у категорії 'salaries'. Виплати здійснюються двічі на місяць: аванс 15-го числа поточного місяця та основний розрахунок до 5-го числа наступного місяця. Зарплатний фонд має найвищий платіжний пріоритет і резервується на рахунках до початку інших операційних виплат.",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "За внутрішньою політикою, коли закривають фінансовий місяць і що має перевірити контролер?"
+            },
+            "id": "1a3210a694c84ae59d30cad25fe15ec9",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:20:40.562146+00:00",
+        "duration_ms": 78,
+        "elapsed_ms": 77
+      },
+      {
+        "agent_name": "researcher",
+        "step_number": 4,
+        "node_name": "react",
+        "input": "[Документ 1 | ID: policy_10_month_end_close | Релевантність: 0.44]\nПроцедура закриття фінансового місяця (Month-End Close). Закриття звітного періоду проводиться протягом перших 5 робочих днів наступного місяця. Фінансовий контролер звіряє всі надходження та списання, розраховує чистий прибуток і маржу, перевіряє виконання бюджетних лімітів і формує підсумковий управлінський звіт для керівництва.\n---\n[Документ 2 | ID: policy_07_margin_kpi | Релевантність: 0.32]\nЦільові показники рентабельності та маржинальності бізнесу (KPI Margin Policy). Мінімально прийнятна чиста маржинальність (Net Margin) для проєктів компанії становить 25% після сплати всіх операційних витрат і податків. Якщо за підсумками місяця чиста маржинальність перевищує 35%, фінансовий комітет рекомендує спрямувати 20% чистого прибутку на поповнення резервного фонду компанії.\n---\n[Документ 3 | ID: policy_06_payroll_priority | Релевантність: 0.25]\nПорядок виплати заробітної плати та пріоритетність платежів (категорія salaries). Винагорода команді розробки та адміністративному персоналу обліковується у категорії 'salaries'. Виплати здійснюються двічі на місяць: аванс 15-го числа поточного місяця та основний розрахунок до 5-го числа наступного місяця. Зарплатний фонд має найвищий платіжний пріоритет і резервується на рахунках до початку інших операційних виплат.",
+        "output": "[Документ 1 | ID: policy_10_month_end_close | Релевантність: 0.44]\nПроцедура закриття фінансового місяця (Month-End Close). Закриття звітного періоду проводиться протягом перших 5 робочих днів наступного місяця. Фінансовий контролер звіряє всі надходження та списання, розраховує чистий прибуток і маржу, перевіряє виконання бюджетних лімітів і формує підсумковий управлінський звіт для керівництва.\n---\n[Документ 2 | ID: policy_07_margin_kpi | Релевантність: 0.32]\nЦільові показники рентабельності та маржинальності бізнесу (KPI Margin Policy). Мінімально прийнятна чиста маржинальність (Net Margin) для проєктів компанії становить 25% після сплати всіх операційних витрат і податків. Якщо за підсумками місяця чиста маржинальність перевищує 35%, фінансовий комітет рекомендує спрямувати 20% чистого прибутку на поповнення резервного фонду компанії.\n---\n[Документ 3 | ID: policy_06_payroll_priority | Релевантність: 0.25]\nПорядок виплати заробітної плати та пріоритетність платежів (категорія salaries). Винагорода команді розробки та адміністративному персоналу обліковується у категорії 'salaries'. Виплати здійснюються двічі на місяць: аванс 15-го числа поточного місяця та основний розрахунок до 5-го числа наступного місяця. Зарплатний фонд має найвищий платіжний пріоритет і резервується на рахунках до початку інших операційних виплат.",
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:20:40.563096+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      }
+    ]
+  },
+  {
+    "thread_id": "sqlite-tech-proof",
+    "mode": "offline-fixture",
+    "query": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+        "output": {
+          "action": "tech",
+          "reasoning": "Контрольний маршрут фікстури"
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:20:55.277397+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 2,
+        "node_name": "react",
+        "input": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "category": "software"
+            },
+            "id": "ad42297323544f56958abc351dcb8578",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:20:56.088073+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 3,
+        "node_name": "tool",
+        "input": {
+          "period": "2026-10",
+          "category": "software"
+        },
+        "output": "Фінансові записи за 2026-10 (знайдено 1):\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 23000.00 UAH",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "category": "software"
+            },
+            "id": "ad42297323544f56958abc351dcb8578",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:20:56.088444+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 4,
+        "node_name": "react",
+        "input": "Фінансові записи за 2026-10 (знайдено 1):\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 23000.00 UAH",
+        "output": "Фінансові записи за 2026-10 (знайдено 1):\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 23000.00 UAH",
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:20:56.089644+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      }
+    ]
+  },
+  {
+    "thread_id": "tech-03938f516f",
+    "mode": "openrouter",
+    "query": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+        "output": {
+          "action": "tech",
+          "reasoning": "Запит стосується зникнення даних після імпорту та діагностики помилок відображення звіту й перевірки роботи реєстру."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:44:56.233683+00:00",
+        "duration_ms": 3571,
+        "elapsed_ms": 3571
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 2,
+        "node_name": "react",
+        "input": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "record_type": "expense"
+            },
+            "id": "call_2958888759322774019",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:44:59.128885+00:00",
+        "duration_ms": 2891,
+        "elapsed_ms": 6462
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 3,
+        "node_name": "tool",
+        "input": {
+          "period": "2026-10",
+          "record_type": "expense"
+        },
+        "output": "Фінансові записи за 2026-10 (знайдено 3):\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 200000.00 UAH",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "record_type": "expense"
+            },
+            "id": "call_2958888759322774019",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:44:59.137778+00:00",
+        "duration_ms": 9,
+        "elapsed_ms": 6471,
+        "transport": "mcp/stdio"
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 4,
+        "node_name": "react",
+        "input": "Фінансові записи за 2026-10 (знайдено 3):\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 200000.00 UAH",
+        "output": "### 1. Фактичний стан у реєстрі\nВитрата присутня у реєстрі і зафіксована успішно:\n* **ID транзакції:** `TX-008`\n* **Тип:** `EXPENSE`\n* **Категорія:** `software`\n* **Сума:** `-23 000.00 UAH`\n* **Опис:** «Підписки SaaS та OpenRouter»\n* **Період:** `2026-10`\n\nСамі дані з бази не зникли.\n\n---\n\n### 2. Гіпотези та що перевірити у відображенні (звіті)\nОскільки запис у системі є, проблема полягає у вибірці, фільтрації або логіці побудови звіту:\n\n1. **Фільтри за категоріями у звіті:**\n   * Перевірте, чи не відфільтровано категорію `software` у налаштуваннях/параметрах генерації звіту (або чи не стоїть вибірка лише за основними категоріями, наприклад, `salaries`, `marketing`).\n2. **Пагінація або ліміт записів (`LIMIT` / `OFFSET`):**\n   * Перевірте, чи інтерфейс звіту не обмежує кількість відображуваних рядків (наприклад, показ лише перших 2 записів).\n3. **Кешування даних:**\n   * Звіт міг бути згенерований до завершення імпорту або закешований. Спробуйте оновити кеш/перегенерувати звіт.\n4. **Регістр та відповідність назви категорії (Case sensitivity / Mapping):**\n   * Перевірте, чи шаблон звіту не очікує категорію з великої літери (`Software` замість `software`), або чи налаштовано мапінг нових категорій після імпорту.\n5. **Фільтр за статусом або типом транзакції:**\n   * Переконайтеся, що у звіті не ввімкнено специфічні фільтри (наприклад, тільки підтверджені/оплачені рахунки або вибірка за конкретними тегами).",
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:45:03.850871+00:00",
+        "duration_ms": 4710,
+        "elapsed_ms": 11182
+      }
+    ]
+  },
+  {
+    "thread_id": "tech-0fe5eb1e3a",
+    "mode": "openrouter",
+    "query": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+        "output": {
+          "action": "tech",
+          "reasoning": "Запит стосується діагностики зникнення даних після імпорту, перевірки записів у фінансовому реєстрі та виправлення проблем із відображенням у звіті."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:32:51.694923+00:00",
+        "duration_ms": 4514,
+        "elapsed_ms": 4514
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 2,
+        "node_name": "react",
+        "input": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "record_type": "expense"
+            },
+            "id": "call_2977676988884695577",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:32:54.346492+00:00",
+        "duration_ms": 2649,
+        "elapsed_ms": 7162
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 3,
+        "node_name": "tool",
+        "input": {
+          "period": "2026-10",
+          "record_type": "expense"
+        },
+        "output": "Фінансові записи за 2026-10 (знайдено 3):\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 200000.00 UAH",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "record_type": "expense"
+            },
+            "id": "call_2977676988884695577",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:32:54.357543+00:00",
+        "duration_ms": 11,
+        "elapsed_ms": 7173,
+        "transport": "mcp/stdio"
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 4,
+        "node_name": "react",
+        "input": "Фінансові записи за 2026-10 (знайдено 3):\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 200000.00 UAH",
+        "output": "### 1. Перевірка фактичного стану в реєстрі\nВитрата **є в реєстрі**, вона успішно збережена та враховується у загальній сумі витрат:\n* **ID транзакції:** `TX-008`\n* **Тип:** `EXPENSE`\n* **Категорія:** `software`\n* **Сума:** `-23 000.00 UAH`\n* **Опис:** Підписки SaaS та OpenRouter\n* **Період:** `2026-10`\n\nСама операція після імпорту не втрачена.\n\n---\n\n### 2. Що перевірити у відображенні / формуванні звіту (гіпотези збою)\n\nОскільки запис у базі присутній, проблема локалізована на рівні інтерфейсу або фільтрації звіту. Рекомендую перевірити наступне:\n\n1. **Фільтри за категоріями у звіті:**\n   * Чи не виключена категорія `software` зі списку активних фільтрів або тегів під час генерації звіту.\n   * Чи немає регістрозалежності або розбіжності в назвах (наприклад, `Software` vs `software`).\n2. **Пагінація або ліміт рядків:**\n   * Якщо у звіті встановлено ліміт рядків (наприклад, Top-N витрат або фіксовані 2 рядки на сторінку), категорія `software` (як найменша витрата серед трьох) могла зміститися на наступну сторінку або відсіктися.\n3. **Кешування даних або відображення:**\n   * Можливо, інтерфейс звіту закешував стан до завершення імпорту (варто оновити сторінку/очистити кеш звіту).\n4. **Правила групування / мапінгу категорій:**\n   * Чи не налаштовано правило, яке об'єднує дрібніші витрати в категорію на кшталт «Інше / Other» або помилково приховує категорії з певним типом обліку.",
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:33:00.650784+00:00",
+        "duration_ms": 6291,
+        "elapsed_ms": 13465
+      }
+    ]
+  },
+  {
+    "thread_id": "tech-1041b6c589",
+    "mode": "openrouter",
+    "query": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+        "output": {
+          "action": "tech",
+          "reasoning": "Запит стосується діагностики зникнення рядка після імпорту, перевірки даних у реєстрі та налаштувань відображення у звіті."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:24:31.161821+00:00",
+        "duration_ms": 3965,
+        "elapsed_ms": 3964
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 2,
+        "node_name": "react",
+        "input": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "record_type": "expense"
+            },
+            "id": "call_11948642176735357032",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:24:35.119743+00:00",
+        "duration_ms": 3956,
+        "elapsed_ms": 7921
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 3,
+        "node_name": "tool",
+        "input": {
+          "period": "2026-10",
+          "record_type": "expense"
+        },
+        "output": "Фінансові записи за 2026-10 (знайдено 3):\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 200000.00 UAH",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "record_type": "expense"
+            },
+            "id": "call_11948642176735357032",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:24:35.121181+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 7922
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 4,
+        "node_name": "react",
+        "input": "Фінансові записи за 2026-10 (знайдено 3):\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 200000.00 UAH",
+        "output": "### 1. Фактичний стан у реєстрі\nВитрата в реєстрі **наявна та успішно збережена**:\n* **ID транзакції:** `TX-008`\n* **Тип:** `EXPENSE`\n* **Категорія:** `software`\n* **Сума:** `-23 000.00 UAH`\n* **Опис:** Підписки SaaS та OpenRouter\n* **Період:** Жовтень 2026 (`2026-10`)\n\nДані після імпорту з бази не зникли, отже, проблема криється виключно на рівні формування або відображення звіту.\n\n---\n\n### 2. Гіпотези та що перевірити у відображенні звіту\n\n1. **Фільтри за категоріями у звіті:**\n   * Перевірте, чи не встановлено в інтерфейсі/запиті фільтр за категоріями (наприклад, включено лише `salaries` та `marketing` або вимкнено чекбокс `software`).\n\n2. **Кешування даних (Cache):**\n   * Перевірте, чи оновився кеш агрегованого звіту/інтерфейсу після імпорту. Спробуйте примусово оновити сторінку або запустити перерахунок вітрини даних/звіту.\n\n3. **Співставлення (mapping) назви категорії:**\n   * Перевірте, як категорія `software` прив'язана до структури статей витрат у звіті. Якщо у конфігурації шаблону звіту категорію було перейменовано (наприклад, на «IT», «SaaS» або «Підписки»), транзакція з кодом `software` може не потрапляти в жодну групу або потрапляти в «Інше» / відкидатися.\n\n4. **Пагінація, ліміт рядків або фільтр нульових/порогових значень:**\n   * Якщо у звіті діє обмеження на кількість рядків (Limit/Offset) або поріг відображення суми, рядок може бути прихований або перенесений на наступну сторінку.\n\n5. **Статус або додаткові мітки транзакції:**\n   * Якщо звіт відображає лише транзакції з певним прапорцем (наприклад, `approved`, `reconciled` або `visible`), перевірте, чи отримав запис `TX-008` відповідний статус під час імпорту.",
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:24:42.836573+00:00",
+        "duration_ms": 7712,
+        "elapsed_ms": 15633
+      }
+    ]
+  },
+  {
+    "thread_id": "tech-41587f9968",
+    "mode": "openrouter",
+    "query": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+        "output": {
+          "action": "tech",
+          "reasoning": "Запит стосується діагностики помилки імпорту та відсутності відображення рядка у звіті/реєстрі."
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:47:13.954975+00:00",
+        "duration_ms": 2711,
+        "elapsed_ms": 2710
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 2,
+        "node_name": "react",
+        "input": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "record_type": "expense"
+            },
+            "id": "call_6456820313769295714",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:47:16.969014+00:00",
+        "duration_ms": 3010,
+        "elapsed_ms": 5721
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 3,
+        "node_name": "tool",
+        "input": {
+          "period": "2026-10",
+          "record_type": "expense"
+        },
+        "output": "Фінансові записи за 2026-10 (знайдено 3):\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 200000.00 UAH",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "record_type": "expense"
+            },
+            "id": "call_6456820313769295714",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T17:47:16.979276+00:00",
+        "duration_ms": 10,
+        "elapsed_ms": 5731,
+        "transport": "mcp/stdio"
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 4,
+        "node_name": "react",
+        "input": "Фінансові записи за 2026-10 (знайдено 3):\n- [TX-006] EXPENSE | salaries: -135000.00 UAH (Зарплатний фонд за жовтень)\n- [TX-007] EXPENSE | marketing: -42000.00 UAH (Таргетована реклама B2B)\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 200000.00 UAH",
+        "output": "### Результати перевірки реєстру (фактичні дані)\n\nВитрата по категорії **`software`** за **2026-10** **присутня в реєстрі** і не була втрачена під час імпорту:\n\n* **ID транзакції:** `TX-008`\n* **Тип:** EXPENSE\n* **Категорія:** `software`\n* **Сума:** `-23 000.00 UAH`\n* **Опис:** Підписки SaaS та OpenRouter\n\n---\n\n### Що перевірити у відображенні звіту (гіпотези та можливі причини збою)\n\nОскільки запис фактично є в базі, проблема локалізована на рівні формування/відображення звіту. Рекомендую перевірити наступне:\n\n1. **Фільтри за категоріями у звіті:**\n   * Чи не виключена категорія `software` у налаштуваннях фільтра або мультиселекту категорій звіту.\n2. **Пагінація або ліміт рядків:**\n   * Чи не обмежено кількість відображуваних рядків (limit/offset) або чи не перенесено запис на наступну сторінку таблиці.\n3. **Регістрозалежність (case-sensitivity) та мапінг назв:**\n   * Чи збігається назва категорії в шаблоні звіту з базою даних (наприклад, `Software` vs `software`, або наявність зайвих пробілів).\n4. **Кешування даних або стан сесії:**\n   * Чи не використовує інтерфейс звіту закешовану версію даних до моменту імпорту (варто оновити кеш звіту / виконати hard refresh).\n5. **Фільтри за датою/часом транзакції:**\n   * Якщо звіт використовує точні таймстемпи (наприклад, граничні дати `2026-10-01 00:00` — `2026-10-31 23:59`), перевірте, чи не потрапила дата транзакції на межу періоду через різницю часових поясів (UTC vs Local).",
+        "tool_calls": [],
+        "timestamp": "2026-12-21T17:47:22.970666+00:00",
+        "duration_ms": 5988,
+        "elapsed_ms": 11719
+      }
+    ]
+  },
+  {
+    "thread_id": "tech-42a0fb8f1c",
+    "mode": "offline-fixture",
+    "query": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+    "completed": true,
+    "stop_reason": "",
+    "trajectory": [
+      {
+        "agent_name": "supervisor",
+        "step_number": 1,
+        "node_name": "route",
+        "input": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+        "output": {
+          "action": "tech",
+          "reasoning": "Контрольний маршрут фікстури"
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:20:40.480868+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 2,
+        "node_name": "react",
+        "input": "Після імпорту зник рядок software за 2026-10 у звіті. Перевір, чи є витрата у реєстрі, та підкажи, що перевірити у відображенні.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "category": "software"
+            },
+            "id": "0c3f11a703fc466c862c566b79bef778",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:20:40.481315+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 3,
+        "node_name": "tool",
+        "input": {
+          "period": "2026-10",
+          "category": "software"
+        },
+        "output": "Фінансові записи за 2026-10 (знайдено 1):\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 23000.00 UAH",
+        "tool_calls": [
+          {
+            "name": "get_financial_records",
+            "args": {
+              "period": "2026-10",
+              "category": "software"
+            },
+            "id": "0c3f11a703fc466c862c566b79bef778",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-21T16:20:40.481467+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      },
+      {
+        "agent_name": "tech",
+        "step_number": 4,
+        "node_name": "react",
+        "input": "Фінансові записи за 2026-10 (знайдено 1):\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 23000.00 UAH",
+        "output": "Фінансові записи за 2026-10 (знайдено 1):\n- [TX-008] EXPENSE | software: -23000.00 UAH (Підписки SaaS та OpenRouter)\nРазом доходи: 0.00 UAH | Разом витрати: 23000.00 UAH",
+        "tool_calls": [],
+        "timestamp": "2026-12-21T16:20:40.481980+00:00",
+        "duration_ms": 0,
+        "elapsed_ms": 0
+      }
+    ]
+  }
+]
