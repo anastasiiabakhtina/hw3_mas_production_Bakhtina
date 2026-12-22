@@ -115,7 +115,7 @@ python evals.py
 На скріншоті LangSmith видно момент, коли tech передає висновок researcher. Входи й виходи зовнішніх трас за замовчуванням приховані. 
 ![Траса EVAL-04 у LangSmith з передаванням tech → researcher, часом і токенами](trace_dashboard.png)
 
-[траса відновлення EVAL-05 після погодження](trace_dashboard_2.png).
+![траса відновлення EVAL-05 після погодження](trace_dashboard_2.png).
 
 ### Перевірка захисту
 
